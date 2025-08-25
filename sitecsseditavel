@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site para Estudo de CSS</title>
+    <style>
+        /* ===== RESET BÁSICO ===== */
+        /* Remove margens e preenchimentos padrão de todos os elementos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Facilita o cálculo de dimensões */
+        }
+
+        /* ===== VARIÁVEIS CSS ===== */
+        /* Definição de cores e valores que podem ser facilmente modificados */
+        :root {
+            --cor-primaria: #3498db;     /* Azul principal - MODIFICAR */
+            --cor-secundaria: #2ecc71;   /* Verde - MODIFICAR */
+            --cor-texto: #333333;        /* Cor do texto - MODIFICAR */
+            --cor-fundo: #f8f9fa;        /* Cor de fundo - MODIFICAR */
+            --cor-destaque: #e74c3c;     /* Cor para destaques - MODIFICAR */
+            --largura-maxima: 1200px;    /* Largura máxima do conteúdo */
+            --espacamento: 20px;         /* Espaçamento padrão - MODIFICAR */
+        }
+
+        /* ===== ESTILOS GERAIS ===== */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+        }
+
+        .container {
+            width: 90%;
+            max-width: var(--largura-maxima);
+            margin: 0 auto;
+            padding: 0 var(--espacamento);
+        }
+
+        /* ===== CABEÇALHO ===== */
+        header {
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: var(--espacamento) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Menu de navegação */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .menu li {
+            margin-left: calc(var(--espacamento) * 1.5);
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: var(--cor-destaque); /* Cor ao passar o mouse - MODIFICAR */
+        }
+
+        /* ===== BANNER PRINCIPAL ===== */
+        .banner {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: white;
+            padding: calc(var(--espacamento) * 3) 0;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 3rem;
+            margin-bottom: var(--espacamento);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--cor-destaque);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: var(--espacamento);
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #c0392b; /* Cor do botão ao passar mouse - MODIFICAR */
+        }
+
+        /* ===== SEÇÃO DE CONTEÚDO ===== */
+        .secao {
+            padding: calc(var(--espacamento) * 2) 0;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: calc(var(--espacamento) * 2);
+            color: var(--cor-primaria);
+        }
+
+        /* Grid de cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--espacamento);
+        }
+
+        .card {
+            background: white;
+            padding: var(--espacamento);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); /* Efeito de levantar ao passar mouse */
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .formulario {
+            background: white;
+            padding: var(--espacamento);
+            border-radius: 8px;
+            margin-top: var(--espacamento);
+        }
+
+        .form-group {
+            margin-bottom: var(--espacamento);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer {
+            background-color: var(--cor-primaria);
+            color: white;
+            text-align: center;
+            padding: var(--espacamento) 0;
+            margin-top: calc(var(--espacamento) * 2);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            :root {
+                --espacamento: 15px; /* Espaçamento menor em mobile */
+            }
+
+            .menu {
+                flex-direction: column;
+                display: none; /* Menu hamburguer seria implementado com JS */
+            }
+
+            .banner h1 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr; /* Uma coluna em mobile */
+            }
+        }
+
+        /* ===== CLASSES UTILITÁRIAS ===== */
+        .texto-centralizado {
+            text-align: center;
+        }
+
+        .margem-superior {
+            margin-top: var(--espacamento);
+        }
+
+        .destaque {
+            color: var(--cor-destaque);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">MeuSite</div>
+                <ul class="menu">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner" id="inicio">
+        <div class="container">
+            <h1>Bem-vindo ao Site de Estudo</h1>
+            <p>Aprenda CSS modificando este layout!</p>
+            <a href="#sobre" class="btn">Começar</a>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section class="secao" id="sobre">
+        <div class="container">
+            <h2 class="titulo-secao">Sobre Nós</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Missão</h3>
+                    <p>Fornecer um código bem comentado para aprendizado de CSS.</p>
+                </div>
+                <div class="card">
+                    <h3>Visão</h3>
+                    <p>Ser a melhor ferramenta de estudo para desenvolvedores iniciantes.</p>
+                </div>
+                <div class="card">
+                    <h3>Valores</h3>
+                    <p>Aprendizado, prática e evolução constante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE SERVIÇOS -->
+    <section class="secao" id="servicos">
+        <div class="container">
+            <h2 class="titulo-secao">Nossos Serviços</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Web Design</h3>
+                    <p>Criação de layouts modernos e responsivos.</p>
+                </div>
+                <div class="card">
+                    <h3>Desenvolvimento</h3>
+                    <p>Sites e aplicações web de alta qualidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE CONTATO -->
+    <section class="secao" id="contato">
+        <div class="container">
+            <h2 class="titulo-secao">Entre em Contato</h2>
+            <div class="formulario">
+                <div class="form-group">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="Seu email">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" rows="5" placeholder="Sua mensagem"></textarea>
+                </div>
+                <button class="btn">Enviar Mensagem</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Site para Estudo de CSS. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
